@@ -44,11 +44,9 @@ export class MatrixKeyProvider extends BaseKeyProvider {
     encryptionKeyIndex: number,
     participantId: string,
   ): void => {
+    const key = encryptionKey as Uint8Array<ArrayBuffer>;
     crypto.subtle
-      .importKey("raw", encryptionKey, "HKDF", false, [
-        "deriveBits",
-        "deriveKey",
-      ])
+      .importKey("raw", key, "HKDF", false, ["deriveBits", "deriveKey"])
       .then(
         (keyMaterial) => {
           this.onSetEncryptionKey(
